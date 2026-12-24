@@ -21,7 +21,7 @@ export default function SplashCursor() {
         resize();
         window.addEventListener("resize", resize);
 
-        let hearts: {
+        const hearts: {
             x: number;
             y: number;
             size: number;

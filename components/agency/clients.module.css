@@ -1,0 +1,78 @@
+.clients {
+  background: #0c0c0c;
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(28px, 3vw, 48px) clamp(38px, 4vw, 68px);
+}
+.header { display: flex; align-items: center; gap: clamp(14px, 2vw, 34px); margin-bottom: clamp(24px, 2.5vw, 42px); }
+.header h2 { white-space: nowrap; }
+.header::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.controls { order: 1; display: none; gap: 9px; }
+.controls button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid #ffffff32; border-radius: 99px; color: #e5e3e3;
+  height: 42px; min-width: 42px; font-size: 14px; font-weight: 500;
+  transition: color var(--quick), background var(--quick), border-color var(--quick);
+}
+.controls button:last-child { padding-inline: 17px; }
+.controls button:hover { color: #101010; background: var(--paper); border-color: var(--paper); }
+
+/* The static layout also works without motion or the duplicated carousel track. */
+.viewport { width: min(100% - 2 * var(--edge), 1540px); margin-inline: auto; }
+.logos { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; row-gap: 38px; }
+.logos[aria-hidden] { display: none; }
+.logos li {
+  position: relative; flex: 0 0 25%; min-width: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-start; gap: 14px; text-align: center;
+}
+.art { width: min(74%, 190px); aspect-ratio: 1.82; display: block; position: relative; overflow: clip; }
+.art img {
+  object-fit: contain; pointer-events: none; transform: var(--fit, none);
+  transition: filter .45s var(--ease), opacity .45s var(--ease);
+}
+/* Account for the transparent margins of the original client files. */
+.katlogue { --fit: scale(1.01); }
+.round { --fit: scale(.93); }
+.school { --fit: scale(4.28) translate(-.25%, -2.4%); --tone: grayscale(1) brightness(1.5); }
+.college { --fit: scale(1.2); --tone: grayscale(1) brightness(1.55); }
+.aroma { --fit: scale(2.66) translate(-.35%, 2.9%); }
+.spice { --fit: scale(1.04) translateY(2%); --tone: grayscale(1) invert(1); }
+.spice::before {
+  content: ""; position: absolute; inset: 11% 0; background: var(--paper);
+  border-radius: 10px; transition: opacity .4s var(--ease);
+}
+.caption { max-width: 86%; color: #cecbcb; font-size: 14px; line-height: 1.35; text-wrap: balance; }
+@media (max-width: 920px) {
+  .logos li { flex-basis: 33.333%; }
+}
+@media (max-width: 660px) {
+  .logos li { flex-basis: 50%; }
+  .caption { font-size: 13px; }
+  .controls button:last-child { padding-inline: 12px; font-size: 13px; }
+  .controls { gap: 6px; }
+}
+@keyframes scroll { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .controls { display: flex; }
+  .clients[data-expanded=false] .viewport {
+    overflow: hidden; width: 100%; user-select: none; touch-action: pan-y pinch-zoom; cursor: grab;
+    mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+  }
+  .clients[data-expanded=false] .track {
+    display: flex; width: max-content; animation: scroll 44s linear infinite; padding-block: 8px;
+  }
+  .clients[data-expanded=false] .track:is([data-paused=true], [data-hidden=true], [data-dragging]) { animation-play-state: paused; }
+  .clients[data-expanded=false] .track[data-dragging] { cursor: grabbing; }
+  .clients[data-expanded=false] .logos { display: flex; flex-wrap: nowrap; }
+  .clients[data-expanded=false] .logos li { flex: 0 0 auto; width: max(190px, 17vw); }
+  .clients[data-expanded=false] .logos li::after {
+    position: absolute; content: ""; height: 24%; width: 1px; right: 0; top: 38%; background: #ffffff26;
+  }
+  .clients[data-expanded=false] .caption { display: none; }
+  .clients[data-expanded=false] .art img { filter: var(--tone, grayscale(1)); opacity: .84; }
+  .clients[data-expanded=false] .spice::before { opacity: 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .clients[data-expanded=false] .viewport:hover .track { animation-play-state: paused; }
+  .clients[data-expanded=false] .logos li:hover img { filter: none; opacity: 1; }
+  .clients[data-expanded=false] .logos li:hover .spice::before { opacity: 1; }
+}

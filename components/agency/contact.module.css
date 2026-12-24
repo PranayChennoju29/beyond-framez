@@ -1,0 +1,32 @@
+.contact { border-bottom: 1px solid var(--line); position: relative; isolation: isolate; }
+.contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#070707e6,#07070770 60%,#07070799),linear-gradient(#070707 0%,transparent 52%,#070707 100%),url(/agency/rise.webp) 48% 50% / cover; opacity: .65; }
+.contact > div { display: grid; grid-template-columns: .9fr 1fr; grid-template-rows: auto auto; align-items: start; gap: 0 8%; padding-top: calc(var(--nav) + clamp(50px,6vw,108px)); padding-bottom: clamp(72px,8vw,138px); }
+.intro { align-self: end; }
+.intro h1 { font-size: clamp(64px,7.2vw,124px); line-height: .98; letter-spacing: -.048em; margin: 30px 0 24px; }
+.intro p { color: #ccc; font-size: clamp(17px,1.3vw,21px); max-width: 24em; }
+.info { margin-top: clamp(28px,3vw,48px); color: #ddd; }
+.info h2 { font-size: 18px; letter-spacing: -.02em; margin: 36px 0 18px; }
+.panel { grid-column: 2; grid-row: 1 / 3; padding: clamp(26px,3.2vw,66px); background: #141414c9; backdrop-filter: blur(24px); border-radius: 24px; border: 1px solid #ffffff29; }
+.panel h2 { font-size: clamp(26px,2.4vw,46px); letter-spacing: -.045em; margin-bottom: 36px; }
+.form > fieldset, .pair { display: grid; min-width: 0; gap: 22px 16px; }
+.pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.form > fieldset > button { justify-self: start; }
+.panel { min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 30px; gap: 16px 24px; }
+.actions a { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; }
+.actions a:last-child:hover { color: var(--red); }
+@media (max-width: 1100px) {
+  .contact > div { gap: 0 5%; grid-template-columns: .76fr 1fr; }
+  .form > fieldset, .pair { gap: 16px; }
+}
+@media (max-width: 870px) {
+  .contact > div { display: block; }
+  .panel { margin: 40px 0; }
+  .intro h1 { font-size: clamp(56px,11vw,84px); }
+  .contact::before { background-position: 74% top; }
+}
+@media (max-width: 560px) {
+  .pair { grid-template-columns: 1fr; }
+  .panel { padding: 25px 20px; }
+  .panel h2 { margin-bottom: 25px; }
+}

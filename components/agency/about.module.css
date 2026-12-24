@@ -1,0 +1,42 @@
+.vision { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 8%; }
+.vision p { margin-top: 33px; font-size: clamp(18px,1.45vw,26px); }
+.values { display: grid; grid-template-columns: repeat(3,1fr); gap: 44px 5%; }
+.values > div, .credentials > div { border-top: 1px solid var(--line); padding-top: 26px; }
+.values span { color: var(--red); font: 14px var(--font-geist-mono),monospace; margin-right: 16px; }
+.values p { margin-top: 16px; }
+.team { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(16px,2vw,36px); }
+.portrait { background: #171717; aspect-ratio: .82; border-radius: 16px; position: relative; overflow: hidden; }
+.portrait img { object-fit: cover; object-position: 50% 32%; filter: grayscale(1); transition: transform 1s var(--ease), filter .6s; }
+.portrait .headshot { object-position: 50% 6%; }
+.portrait:hover img { transform: scale(1.055); filter: none; }
+.team > div[data-visible=true] .portrait { animation: wipe var(--duration) var(--ease) var(--delay) both; }
+@keyframes wipe { from { clip-path: inset(0 0 100% round 16px); } to { clip-path: inset(0 round 16px); } }
+.team h3 { font-size: clamp(19px,1.65vw,32px); margin: 22px 0 7px; }
+.team p { font-size: 15px; }
+.credentials > div { display: grid; grid-template-columns: 6% 48% 1fr; gap: 3%; align-items: center; padding-block: 35px; }
+.credentials svg, .stack svg { color: var(--red); transition: transform .55s var(--ease); }
+.credentials > div:hover svg, .stack > div:hover svg { transform: scale(1.15) rotate(-8deg); }
+.credentials span { display: block; color: #bdbbbb; margin-top: 10px; }
+.credentials h3 { font-size: clamp(22px,1.95vw,38px); }
+.tools { position: relative; isolation: isolate; border-top: 1px solid var(--line); background: #0e0d0d; }
+.tools > img { object-fit: cover; z-index: -1; filter: grayscale(1); opacity: .12; mask-image: linear-gradient(190deg,black,transparent 58%); }
+.stack { row-gap: 54px; }
+@media (max-width: 960px) {
+  .team { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 36px; }
+}
+@media (max-width: 900px) {
+  .vision { display: block; margin-bottom: 42px; }
+  .values { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+}
+@media (max-width: 620px) {
+  .values { grid-template-columns: 1fr; }
+  .values p { margin-top: 10px; }
+  .credentials > div { grid-template-columns: 32px auto; align-items: start; gap: 16px; }
+  .credentials p { grid-column: 2; }
+  .credentials svg { width: 27px; height: 27px; }
+  .credentials span { font-size: 14px; }
+  .team { grid-template-columns: 1fr; gap: 34px; }
+  .portrait { aspect-ratio: 1; }
+  .team h3 { font-size: 24px; margin-block: 16px 6px; }
+  .stack { row-gap: 32px; }
+}

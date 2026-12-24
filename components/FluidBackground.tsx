@@ -8,7 +8,7 @@ export default function FluidBackground() {
     useEffect(() => {
         if (!containerRef.current) return;
 
-        let cleanup: any;
+        let cleanup: { destroy?: () => void } | undefined;
 
         import("webgl-fluid").then((Fluid) => {
             cleanup = Fluid.default({
