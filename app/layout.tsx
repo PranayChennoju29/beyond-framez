@@ -49,8 +49,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}
       >
 
-        {/* SHOW NAVBAR ONLY IF NOT /photographer */}
-        {!hideNavbar && (
+        {/* Public agency routes render their own navigation. */}
+        {!hideNavbar && !["/", "/about", "/services", "/portfolio", "/contact", "/register"].includes(pathname) && (
           <nav className="h-20 w-full bg-black border-b border-white/10">
             <div className="max-w-7xl mx-auto h-full px-8 flex items-center justify-between">
 

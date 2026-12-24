@@ -1,0 +1,85 @@
+.globe {
+  border-block: 1px solid var(--line);
+  background: radial-gradient(ellipse closest-side at center 46%,#41040899,transparent 100%);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.globe::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#ffffff0a 1px,transparent 1px),linear-gradient(#ffffff0a 1px,transparent 1px);
+  background-size: 62px 62px;
+  mask-image: radial-gradient(ellipse at center,black,transparent 74%);
+}
+.stage {
+  position: relative; width: 100%; height: clamp(450px,51cqw,770px);
+  cursor: grab; touch-action: pan-y pinch-zoom; user-select: none;
+  isolation: isolate;
+}
+.stage:active, .stage:active button { cursor: grabbing; }
+.planet {
+  width: min(37cqw,557px); aspect-ratio: 1; position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%); border-radius: 50%;
+  background: radial-gradient(circle at 40% 25%, #481018 0%, #260509 26%, #130405 58%, #060303 77%);
+  box-shadow: inset 0 0 2px 1px #ff8686, inset 2px 1px 15px #fd0f1aba, inset 12px 19px 48px #e3071657, 0 0 50px #c807134a,0 0 140px #b3061624;
+  pointer-events: none;
+}
+.planet::before, .planet::after {
+  content: ""; position: absolute; border-radius: 50%; inset: -4%;
+  border: 1px solid #ff525236;
+}
+.planet::after { inset: -9%; border-style: dashed; border-color: #ff6d6d35; }
+.planet canvas { position: absolute; width: 100%; height: 100%; border-radius: 50%; }
+.track { position: absolute; width: 74%; left: 13%; height: 69%; top: 15.5%; transform: skewY(-5.14deg); pointer-events: none; }
+.track, .track::before, .track::after {
+  border-radius: 50%; border: 1px solid #e4454596;
+}
+.track::before, .track::after { content: ""; position: absolute; inset: 6% -4%; border-color: #ff606036; transform: rotate(-7deg); }
+.track::after { inset: -3% 5%; border-color: #ffffff20; transform: rotate(13deg); }
+.orbit { position: absolute; inset: 0; }
+.project {
+  width: min(19cqw,285px); position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%); border-radius: 14px; will-change: transform;
+  opacity: 0;
+}
+.card {
+  display: block; position: relative; isolation: isolate; aspect-ratio: 1.65;
+  border-radius: inherit; overflow: hidden; background: #1d1415;
+  box-shadow: 0 12px 24px #0008,0 1px 8px #0006;
+  transition: transform .5s var(--ease), box-shadow .5s;
+  pointer-events: none;
+}
+.card img { object-fit: cover; filter: saturate(.45); transition: filter .4s; }
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(0deg,#000e,transparent 64%); border: 1px solid #ffffff50; transition: border-color .3s; }
+.card > span { position: absolute; left: 7%; right: 6%; bottom: 9%; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 4px; font-size: clamp(14px,1.32cqw,21px); font-weight: 540; letter-spacing: -.03em; text-align: left; line-height: 1.1; }
+.card svg { flex: none; }
+.project:is(:hover,:focus-visible) { z-index: 300 !important; opacity: 1 !important; }
+.project:is(:hover,:focus-visible) .card { transform: translateY(-4%) scale(1.08); box-shadow: 0 24px 42px #000c; }
+.project:is(:hover,:focus-visible) img { filter: none; }
+.project:is(:hover,:focus-visible) .card::after { border-color: #ff4747; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 32px; }
+.controls button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #ffffff42; border-radius: 50%; background: #121212; color: white; transition: background var(--quick),color var(--quick); }
+.controls button:hover { background: white; color: black; }
+.controls span { display: inline-flex; align-items: center; gap: 10px; padding-left: 22px; margin-left: 12px; border-left: 1px solid #ffffff40; text-transform: uppercase; font: 500 11px var(--font-geist-mono),monospace; letter-spacing: .12em; color: #ccc; }
+@container (min-width:660px) and (max-width:920px) {
+  .stage { height: 61cqw; }
+  .planet { width: 45cqw; }
+  .project { width: 20.8cqw; }
+  .card { aspect-ratio: 1.54; }
+}
+@media (max-width: 700px) {
+  .globe { margin-inline: -3vw; }
+}
+@container (max-width:659px) {
+  .stage { height: 122cqw; }
+  .planet { width: 66cqw; }
+  .project { width: 28cqw; border-radius: 10px; }
+  .card { aspect-ratio: 1.44; }
+  .card::after { background: linear-gradient(0deg,#000f,transparent 90%); }
+  .card > span { font-size: clamp(12px,3.25cqw,16px); }
+  .card svg { display: none; }
+  .track { width: 72%; left: 14%; transform: skewY(-2deg); }
+  .controls { gap: 7px; margin: 12px 0 22px; }
+  .controls button { width: 40px; height: 40px; }
+  .controls span { font-size: 10px; letter-spacing: .06em; padding-left: 12px; margin-left: 5px; gap: 6px; }
+}
