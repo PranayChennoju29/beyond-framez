@@ -7,6 +7,8 @@ import Filmstrip from "./Filmstrip";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Globe2, LayoutGrid, Maximize2, Minus, Plus, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Reveal } from "./motion";
+import { ProjectActions, ProjectDetails } from "./ProjectDetails";
+import { categories, featuredWorks, matchesCategory, portfolio, type Project } from "./projects";
 import a from "./agency.module.css";
 import s from "./work.module.css";
 
@@ -14,22 +16,8 @@ const ProjectGlobe = dynamic(() => import("./ProjectGlobe"), {
   loading: () => <div className={s.loading} aria-label="Loading globe" />,
 });
 
-const works = [
-  { title: "Product Reel", category: "Video Production", image: "/Video_Production.jpg" },
-  { title: "Creative Ad", category: "Paid Ads", image: "/creative_ads.png" },
-  { title: "Brand Campaign", category: "Branding", image: "/Brand_Campaign.jpg" },
-  { title: "Social Media Marketing", category: "Content", image: "/social_media.png" },
-  { title: "Website Launch", category: "Web Design", image: "/website.png" },
-  { title: "Motion Visual", category: "Motion Graphics", image: "/graphics.png" },
-];
-const portfolio = [
-  { title: "Ethereal Echoes", category: "Video Production", image: "/sample.png" },
-  ...works,
-];
-const categories = ["All", "Video Production", "Motion Graphics", "VFX & Compositing", "Interactive Experiences", "Branding", "Digital Marketing"];
-
 export type GalleryProps = {
-  projects: typeof works;
+  projects: Project[];
   preview: (index: number) => void;
 };
 
@@ -41,13 +29,12 @@ export default function Work({ featured = false }: { featured?: boolean }) {
   const [index, setIndex] = useState<number | null>(null);
   const modal = useRef<HTMLDialogElement>(null);
 
-  const projects = featured ? works : portfolio.filter(({ category }) => {
-    if (filter === "Interactive Experiences") return category === "Web Design";
-    if (filter === "Digital Marketing") return category === "Paid Ads" || category === "Content";
-    return filter === "All" || category === filter;
-  });
+  const projects = featured ? featuredWorks : portfolio.filter(project => matchesCategory(project, filter));
   const current = index === null ? null : projects[index];
-  const step = (by: number) => setIndex(i => ((i ?? 0) + by + projects.length) % projects.length);
+  function step(by: number) {
+    modal.current?.scrollTo(0, 0);
+    setIndex(i => ((i ?? 0) + by + projects.length) % projects.length);
+  }
   function preview(i: number) {
     setIndex(i);
     modal.current?.showModal();
@@ -89,16 +76,18 @@ export default function Work({ featured = false }: { featured?: boolean }) {
           stopped={stopped} setStopped={setStopped} />
       ) : (
         <div className={s.gallery} key={filter}>
-          {projects.map(({ title, image, category }, i) => (
+          {projects.map(({ title, image, category, overview }, i) => (
             <Reveal key={title} className={s.project} order={i % 2}>
               <button aria-label={`Preview ${title} — ${category}`} onClick={() => preview(i)}>
-                <span className={s.photo}>
-                  <Image src={image} alt={title} fill sizes="(max-width: 760px) 100vw, 48vw" />
+                <span className={s.photo} data-showcase={!!overview}>
+                  <Image src={image} alt={overview?.imageAlt ?? title} fill sizes="(max-width: 760px) 100vw, 48vw" />
                   <span><Maximize2 size={20} /></span>
                 </span>
                 <span className={s.name}>{title}<ArrowUpRight size={22} /></span>
                 <span className={s.category}>{category}</span>
+                {overview && <span className={s.note}>{overview.caption}</span>}
               </button>
+              {overview && <ProjectActions website={overview.website} preview={() => preview(i)} />}
             </Reveal>
           ))}
         </div>
@@ -121,7 +110,8 @@ export default function Work({ featured = false }: { featured?: boolean }) {
           <Link href="/portfolio#selected">Explore portfolio <ArrowUpRight size={17} /></Link>
         </div>
       )}
-      <dialog className={s.modal} ref={modal} aria-label="Project preview" onClose={() => setIndex(null)}
+      <dialog className={s.modal} ref={modal} aria-label="Project preview" data-detailed={!!current?.overview}
+        onClose={() => setIndex(null)}
         onClick={event => { if (event.target === event.currentTarget) modal.current?.close(); }}
         onKeyDown={event => {
           if (event.key === "ArrowLeft") step(-1);
@@ -130,7 +120,15 @@ export default function Work({ featured = false }: { featured?: boolean }) {
         <button className={s.close} onClick={() => modal.current?.close()} aria-label="Close preview"><X /></button>
         {current && (
           <div className={s.lightbox}>
-            <div className={s.art}><Image key={current.image} src={current.image} alt={current.title} fill sizes="90vw" /></div>
+            <figure>
+              <div className={s.art}>
+                <Image key={current.image} src={current.image} alt={current.overview?.imageAlt ?? current.title}
+                  fill sizes={current.overview ? "(max-width: 960px) 90vw, 52vw" : "90vw"} />
+              </div>
+              {current.overview && (
+                <figcaption className={s.note}>{current.overview.caption}. {current.overview.disclaimer}</figcaption>
+              )}
+            </figure>
             <div className={s.info}>
               <div aria-live="polite"><h3>{current.title}</h3><p>{current.category}</p></div>
               {projects.length > 1 && <>
@@ -138,6 +136,7 @@ export default function Work({ featured = false }: { featured?: boolean }) {
                 <button onClick={() => step(1)} aria-label="Next project"><ArrowRight size={18} /></button>
               </>}
             </div>
+            {current.overview && <ProjectDetails overview={current.overview} />}
           </div>
         )}
       </dialog>

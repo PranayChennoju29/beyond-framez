@@ -54,13 +54,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .controls { display: flex; }
   .clients[data-expanded=false] .viewport {
-    overflow: hidden; width: 100%; user-select: none; touch-action: pan-y pinch-zoom; cursor: grab;
+    overflow: clip; width: 100%; user-select: none; touch-action: pan-y pinch-zoom; cursor: grab;
     mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
   }
   .clients[data-expanded=false] .track {
-    display: flex; width: max-content; animation: scroll 44s linear infinite; padding-block: 8px;
+    display: flex; width: max-content; animation: scroll linear infinite; padding-block: 8px;
   }
-  .clients[data-expanded=false] .track:is([data-paused=true], [data-hidden=true], [data-dragging]) { animation-play-state: paused; }
+  .clients[data-expanded=false] .track:is([data-paused=true], [data-hidden=true], [data-dragging], :has(:focus-visible)) { animation-play-state: paused; }
   .clients[data-expanded=false] .track[data-dragging] { cursor: grabbing; }
   .clients[data-expanded=false] .logos { display: flex; flex-wrap: nowrap; }
   .clients[data-expanded=false] .logos li { flex: 0 0 auto; width: max(190px, 17vw); }
@@ -68,7 +68,7 @@
     position: absolute; content: ""; height: 24%; width: 1px; right: 0; top: 38%; background: #ffffff26;
   }
   .clients[data-expanded=false] .caption { display: none; }
-  .clients[data-expanded=false] .art img { filter: var(--tone, grayscale(1)); opacity: .84; }
+  .clients[data-expanded=false] span.art img { filter: var(--tone, grayscale(1)); opacity: .84; }
   .clients[data-expanded=false] .spice::before { opacity: 0; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
