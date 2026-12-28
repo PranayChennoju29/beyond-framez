@@ -156,14 +156,14 @@ export default function ProjectGlobe({ projects, preview, viewing, stopped, setS
         </div>
         <div className={s.track} aria-hidden />
         <div ref={orbit} className={s.orbit}>
-          {projects.map(({ title, category, image }, i) => (
+          {projects.map(({ title, category, image, overview }, i) => (
             <button key={title} className={s.project} aria-label={`Preview ${title} — ${category}`}
               onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(true); }}
               onPointerLeave={() => setHovered(false)}
               onFocus={e => setFocused(e.currentTarget.matches(":focus-visible"))}
               onBlur={() => setFocused(false)}
               onClick={e => { if (!moved.current || e.detail === 0) preview(i); }}>
-              <span className={s.card}>
+              <span className={s.card} data-showcase={!!overview}>
                 <Image draggable={false} src={image} alt="" fill sizes="(max-width: 760px) 40vw, 22vw" />
                 <span>{title}<ArrowUpRight size={16} /></span>
               </span>

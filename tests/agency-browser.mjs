@@ -314,8 +314,11 @@ try {
   await page.getByRole("link", { name: "Home", exact: true }).click();
   await page.locator("#clients").scrollIntoViewIfNeeded();
   const logos = page.locator("#client-logos ul:not([aria-hidden]) img");
-  assert.equal(await logos.count(), 7);
+  assert.equal(await logos.count(), 8);
   await logos.evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  const client = page.getByRole("link", { name: "Vishwakarma Parinayam", exact: true });
+  assert.equal(await client.getAttribute("href"), "https://vishwakarmaparinayam.com/");
+  assert.equal(await client.getAttribute("target"), "_blank");
   const waitForCarousel = state => page.waitForFunction(expected =>
     document.querySelector("#client-logos").getAnimations({ subtree: true })
       .some(animation => animation instanceof CSSAnimation && animation.playState === expected), state);
@@ -323,8 +326,15 @@ try {
   await waitForCarousel("running");
   await button("Pause client logos").click();
   await waitForCarousel("paused");
+  await button("View all clients").focus();
+  await page.keyboard.press("Tab");
+  assert.ok(await client.evaluate(link => {
+    const box = link.getBoundingClientRect();
+    return document.activeElement === link && box.left >= 0 && box.right <= innerWidth;
+  }));
   await button("View all clients").click();
-  assert.equal(await page.locator("#client-logos li:visible").count(), 7);
+  assert.equal(await page.locator("#client-logos li:visible").count(), 8);
+  assert.ok(await client.isVisible());
   await launch.click();
   await button("Website Development", dialog).waitFor();
   await page.goBack();
